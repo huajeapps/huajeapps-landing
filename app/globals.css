@@ -1,26 +1,601 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Papel */
+  --mesa: #d6dde8;
+  --bond: #fdfdfb;
+  --amarilla: #f6e27a;
+  --rosa: #f4b9c4;
+  /* Tintas */
+  --tinta: #12214a;
+  --tinta-suave: #34426e;
+  --sello: #c4161f;
+  --boli: #1c38b8;
+  --regla: rgb(18 33 74 / 0.32);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--mesa);
+  color: var(--tinta);
+  scrollbar-color: var(--tinta-suave) var(--mesa);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  caret-color: var(--sello);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--sello);
+  color: var(--bond);
+}
+
+:focus-visible {
+  outline: 3px solid var(--boli);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ───────── Mesa y talonario ───────── */
+
+.mesa {
+  padding: clamp(1rem, 4vw, 3.5rem) clamp(0.75rem, 3vw, 2rem) 2rem;
+}
+
+.talonario {
+  max-width: 62rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.hoja {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  box-shadow:
+    0 1px 0 rgb(18 33 74 / 0.18),
+    0 18px 28px -18px rgb(18 33 74 / 0.45),
+    0 2px 6px rgb(18 33 74 / 0.12);
+}
+
+.hoja--original {
+  background: var(--bond);
+}
+.hoja--amarilla {
+  background: var(--amarilla);
+}
+.hoja--rosa {
+  background: var(--rosa);
+}
+
+/* ───────── Membrete impreso ───────── */
+
+.membrete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 4px double var(--tinta);
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.marca__nombre {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.marca__giro {
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.folio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+}
+.folio__tipo {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 3vw, 1.6rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.folio__num {
+  margin-top: 0.4rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  letter-spacing: 0.08em;
+  color: var(--sello);
+  font-variant-numeric: tabular-nums;
+}
+.folio__num b {
+  font-weight: 700;
+}
+
+/* ───────── Campos a mano ───────── */
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.5rem 2rem;
+  margin: 1.25rem 0 0;
+}
+.dato {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  border-bottom: 1px solid var(--regla);
+  padding-bottom: 0.1rem;
+}
+.dato dt {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.dato dd {
+  margin: 0;
+}
+
+.tinta {
+  display: inline-block;
+  font-family: var(--font-hand), cursive;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--boli);
+}
+
+/* Un solo momento: la nota se llena al cargar. Solo la primera hoja, que es la que se ve. */
+.hoja--original .tinta {
+  animation: escribir 500ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes estado {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes escribir {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ───────── Titular ───────── */
+
+.titular {
+  margin: clamp(1.75rem, 5vw, 3rem) 0 0;
+  max-width: 20ch;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.9rem, 9.5vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.entrada {
+  max-width: 52ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.1875rem;
+  color: var(--tinta-suave);
+}
+
+/* ───────── Renglones de la nota ───────── */
+
+.renglones {
+  width: 100%;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  border-collapse: collapse;
+  border: 2px solid var(--tinta);
+}
+.renglones th,
+.renglones td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  vertical-align: baseline;
+  border: 1px solid var(--regla);
+}
+.renglones thead th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgb(18 33 74 / 0.07);
+  border-bottom: 2px solid var(--tinta);
+}
+.renglones__cant {
+  width: 4.5rem;
+  text-align: center !important;
+}
+.renglones__concepto {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.renglones__detalle {
+  color: var(--tinta-suave);
+  max-width: 34ch;
+}
+.renglones__importe {
+  width: 13rem;
+  white-space: nowrap;
+  text-align: right !important;
+}
+.renglones__cant .tinta {
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+.renglones tfoot th {
+  text-align: right;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-top: 2px solid var(--tinta);
+}
+.renglones tfoot td {
+  border-top: 2px solid var(--tinta);
+}
+
+@media (max-width: 40rem) {
+  .folio {
+    align-items: flex-start;
+  }
+  .renglones,
+  .renglones tbody,
+  .renglones tfoot {
+    display: block;
+    border-left: 0;
+    border-right: 0;
+  }
+  .renglones thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .renglones tr {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.15rem 0.75rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--regla);
+  }
+  .renglones th,
+  .renglones td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .renglones__cant {
+    grid-row: 1 / 3;
+    width: auto;
+    text-align: left !important;
+  }
+  .renglones__concepto {
+    grid-column: 2;
+  }
+  .renglones__detalle {
+    grid-column: 2;
+    max-width: none;
+  }
+  .renglones__importe {
+    grid-column: 2;
+    width: auto;
+    text-align: left !important;
+  }
+  .renglones tfoot tr {
+    grid-template-columns: 1fr auto;
+    border-top: 2px solid var(--tinta);
+    border-bottom: 0;
+  }
+  .renglones tfoot th {
+    text-align: left;
+    border-top: 0;
+  }
+  .renglones tfoot td {
+    border-top: 0;
+  }
+}
+
+/* ───────── Cierre y sello ───────── */
+
+.cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+.cierre__firma {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.cierre__linea {
+  display: block;
+  height: 2.75rem;
+  border-bottom: 1px solid var(--tinta);
+  margin-bottom: 0.4rem;
+}
+
+.sello {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.75rem;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--sello);
+  background: rgb(196 22 31 / 0.06);
+  border: 3px solid var(--sello);
+  border-radius: 4px;
+  rotate: -2deg;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+.sello:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .sello:hover {
+    background: var(--sello);
+    color: var(--bond);
+  }
+}
+
+/* ───────── Copias (amarilla y rosa) ───────── */
+
+.copia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 4px double var(--tinta);
+}
+.subtitulo {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.9rem, 5vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.copia__tipo {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+.pendientes {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+.pendiente {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  margin: 0;
+  padding: 1rem 0;
+  border-bottom: 1px dashed var(--tinta);
+}
+.pendiente__num {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--tinta);
+}
+.pendiente__texto,
+.pendiente--cita {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pendiente--cita {
+  display: flex;
+  margin-top: 1.25rem;
+  grid-template-columns: none;
+}
+.pendiente small {
+  font-size: 0.9375rem;
+  color: var(--tinta);
+}
+
+/* ───────── Talón de registro ───────── */
+
+.talon {
+  position: relative;
+  margin-top: clamp(2rem, 5vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--bond);
+  scroll-margin-top: 2rem;
+}
+.talon::before {
+  content: "";
+  position: absolute;
+  inset: -0.55rem 0 auto 0;
+  height: 0.6rem;
+  background: radial-gradient(
+      circle at 50% 100%,
+      var(--rosa) 0 0.2rem,
+      transparent 0.22rem
+    )
+    0 0 / 0.9rem 0.6rem repeat-x;
+}
+.talon__titulo {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.talon__texto {
+  margin: 0.4rem 0 0;
+  color: var(--tinta-suave);
+}
+
+.registro__form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.5rem;
+  align-items: end;
+  margin-top: 1.5rem;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.campo__nombre {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.campo__input {
+  min-height: 3rem;
+  padding: 0.25rem 0.1rem;
+  font: 1.35rem var(--font-hand), cursive;
+  color: var(--boli);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--tinta);
+  border-radius: 0;
+  transition: border-color 150ms ease;
+}
+.campo__input:focus {
+  border-bottom-color: var(--boli);
+}
+.campo__input:focus-visible {
+  outline-offset: 2px;
+}
+.registro__form .sello {
+  justify-self: start;
+}
+.registro__estado {
+  grid-column: 1 / -1;
+  margin: 0;
+  min-height: 1.5em;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.registro__estado:not(:empty) {
+  animation: estado 220ms var(--ease-out) both;
+}
+
+/* ───────── Pie de imprenta ───────── */
+
+.imprenta {
+  max-width: 62rem;
+  margin: 2rem auto 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+.imprenta p {
+  margin: 0;
+}
+
+/* ───────── Movimiento reducido ───────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .hoja--original .tinta {
+    animation: aparecer 200ms ease both;
+    animation-delay: 0ms;
+  }
+  .registro__estado:not(:empty) {
+    animation: aparecer 200ms ease both;
+  }
+  .sello {
+    transition: background-color 160ms linear, color 160ms linear;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
