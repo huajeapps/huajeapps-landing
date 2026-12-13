@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T18:00:00.000Z",
+  "title": "Design System: HuajeApps Landing",
+  "extensions": {
+    "colorMeta": {
+      "sello-rojo": { "role": "primary", "displayName": "Rojo de Sello", "canonical": "#c4161f", "tonalRamp": ["#3a0509", "#5e0a10", "#860f17", "#a91320", "#c4161f", "#d9525a", "#ea9096", "#f7d0d3"] },
+      "tinta-imprenta": { "role": "secondary", "displayName": "Azul de Imprenta", "canonical": "#12214a", "tonalRamp": ["#050a1c", "#0b1431", "#12214a", "#24376f", "#3d5191", "#6f80b4", "#a6b1d3", "#dde2f0"] },
+      "boli-azul": { "role": "secondary", "displayName": "Azul de Bolígrafo", "canonical": "#1c38b8", "tonalRamp": ["#08114a", "#0e1c7e", "#1428a0", "#1c38b8", "#4a62cf", "#7a8fe0", "#aeb9ee", "#dde2f8"] },
+      "bond": { "role": "neutral", "displayName": "Papel Bond", "canonical": "#fdfdfb", "tonalRamp": ["#3b3b38", "#5c5c58", "#80807b", "#a5a5a0", "#c6c6c1", "#e0e0dc", "#f0f0ec", "#fdfdfb"] },
+      "copia-amarilla": { "role": "neutral", "displayName": "Copia Amarilla", "canonical": "#f6e27a", "tonalRamp": ["#4d4210", "#7a6a1a", "#a38e25", "#c9b140", "#e3cb5e", "#f6e27a", "#faedA6", "#fdf7d4"] },
+      "copia-rosa": { "role": "neutral", "displayName": "Copia Rosa", "canonical": "#f4b9c4", "tonalRamp": ["#4f1d28", "#7c2f40", "#a34258", "#c9627a", "#e48d9f", "#f4b9c4", "#f9d4db", "#fcebee"] },
+      "mesa": { "role": "neutral", "displayName": "Mesa", "canonical": "#d6dde8", "tonalRamp": ["#2a313f", "#454e62", "#657089", "#8793ab", "#aab4c8", "#d6dde8", "#e6eaf1", "#f3f5f9"] },
+      "tinta-suave": { "role": "neutral", "displayName": "Tinta Suave", "canonical": "#34426e", "tonalRamp": ["#0e1429", "#1a2347", "#34426e", "#4d5d8d", "#7081ab", "#9aa6c6", "#c4cce0", "#e6e9f3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titular de la primera hoja, en mayúsculas condensadas." },
+      "headline": { "displayName": "Headline", "purpose": "Títulos de copia y texto del sello." },
+      "title": { "displayName": "Title", "purpose": "Conceptos de los renglones." },
+      "body": { "displayName": "Body", "purpose": "Descripciones y entradas." },
+      "label": { "displayName": "Label", "purpose": "Encabezados de columna y nombres de campo." },
+      "hand": { "displayName": "Hand", "purpose": "Datos llenados a mano: campos, cantidades, importes y marcadores." }
+    },
+    "shadows": [
+      { "name": "hoja", "value": "0 1px 0 rgb(18 33 74 / 0.18), 0 18px 28px -18px rgb(18 33 74 / 0.45), 0 2px 6px rgb(18 33 74 / 0.12)", "purpose": "Apoya cada hoja de papel sobre la mesa." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Easing de entrada y de estados del sello." },
+      { "name": "escribir", "value": "clip-path inset(0 100% 0 0) a inset(0) en 700ms, retardo escalonado de 90ms", "purpose": "Los campos manuscritos se escriben al cargar; se desactiva con movimiento reducido." },
+      { "name": "sello-press", "value": "transform scale(0.97) en :active, 160ms", "purpose": "Respuesta táctil al presionar el sello." }
+    ],
+    "breakpoints": [
+      { "name": "renglones-apilados", "value": "40rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sello (botón primario)",
+      "kind": "button",
+      "refersTo": "sello",
+      "description": "Acción principal, con forma de impresión de sello de goma.",
+      "html": "<a class=\"ds-sello\" href=\"#registro\">Registrarme</a>",
+      "css": ".ds-sello{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.5rem 1.75rem;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:1.85rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#c4161f;background:rgb(196 22 31 / .06);border:3px solid #c4161f;border-radius:4px;rotate:-2deg;cursor:pointer;transition:background-color 160ms cubic-bezier(.23,1,.32,1),color 160ms cubic-bezier(.23,1,.32,1),transform 160ms cubic-bezier(.23,1,.32,1)}.ds-sello:active{transform:scale(.97)}.ds-sello:hover{background:#c4161f;color:#fdfdfb}.ds-sello:focus-visible{outline:3px solid #1c38b8;outline-offset:3px}"
+    },
+    {
+      "name": "Campo manuscrito",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Campo de formulario con línea inferior y texto a bolígrafo.",
+      "html": "<label class=\"ds-campo\"><span class=\"ds-campo-nombre\">Correo</span><input class=\"ds-campo-input\" type=\"email\"></label>",
+      "css": ".ds-campo{display:flex;flex-direction:column;gap:.2rem}.ds-campo-nombre{font-family:'Hanken Grotesk',sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#34426e}.ds-campo-input{min-height:3rem;padding:.25rem .1rem;font:1.35rem Kalam,cursive;color:#1c38b8;background:transparent;border:0;border-bottom:2px solid #12214a;border-radius:0}.ds-campo-input:focus-visible{outline:3px solid #1c38b8;outline-offset:2px}"
+    },
+    {
+      "name": "Renglón de nota",
+      "kind": "custom",
+      "refersTo": "hoja-original",
+      "description": "Fila de la tabla de servicios con cantidad, concepto, detalle e importe a mano.",
+      "html": "<div class=\"ds-renglon\"><span class=\"ds-renglon-cant\">1</span><strong class=\"ds-renglon-concepto\">App móvil a medida</strong><span class=\"ds-renglon-detalle\">Una app hecha para tu negocio.</span><span class=\"ds-renglon-importe\">a cotizar</span></div>",
+      "css": ".ds-renglon{display:grid;grid-template-columns:4.5rem 1fr 1.4fr 9rem;align-items:baseline;gap:1rem;padding:.85rem 1rem;border:1px solid rgb(18 33 74 / .32);background:#fdfdfb;color:#12214a}.ds-renglon-cant,.ds-renglon-importe{font-family:Kalam,cursive;font-size:1.3rem;color:#1c38b8}.ds-renglon-cant{text-align:center;font-weight:700}.ds-renglon-importe{text-align:right}.ds-renglon-concepto{font-family:'Big Shoulders',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.1;text-transform:uppercase}.ds-renglon-detalle{color:#34426e}"
+    },
+    {
+      "name": "Encabezado de copia",
+      "kind": "card",
+      "refersTo": "hoja-amarilla",
+      "description": "Cabecera de una copia con título y tipo de copia, con doble regla.",
+      "html": "<div class=\"ds-copia\"><h3 class=\"ds-copia-titulo\">Trabajos entregados</h3><span class=\"ds-copia-tipo\">1.ª copia, amarilla</span></div>",
+      "css": ".ds-copia{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1.5rem;padding:1rem;background:#f6e27a;border-bottom:4px double #12214a;color:#12214a}.ds-copia-titulo{margin:0;font-family:'Big Shoulders',sans-serif;font-weight:800;font-size:2.25rem;line-height:1;letter-spacing:.01em;text-transform:uppercase}.ds-copia-tipo{font-family:'Hanken Grotesk',sans-serif;font-size:.8125rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El Mostrador del Estudio",
+    "overview": "El landing es el mostrador donde el dueño de una PyME cotiza y cierra trato con HuajeApps, y el objeto sobre ese mostrador es una nota de remisión: un talonario con original blanca y copias amarilla y rosa. El tono es sobrio y confiable; la estructura impresa manda y la letra a bolígrafo y el sello aportan calidez humana.",
+    "keyCharacteristics": [
+      "Papel plano en tres colores apilado sobre una mesa gris azulada.",
+      "Tres tintas con papeles distintos: azul de imprenta, rojo de folio y sello, azul de bolígrafo.",
+      "Tipografía condensada en mayúsculas para lo impreso y letra manuscrita solo para lo llenado.",
+      "Una sola acción principal, el sello rojo, repetida con la misma etiqueta."
+    ],
+    "rules": [
+      { "name": "The Three Inks Rule", "body": "Cada tinta tiene un único oficio: azul de imprenta para lo impreso, azul de bolígrafo para lo escrito, rojo para lo que se numera o se firma.", "section": "colors" },
+      { "name": "The Red On Pink Rule", "body": "El rojo de sello solo va sobre bond o en tamaño grande; sobre la copia rosa el texto va en azul de imprenta.", "section": "colors" },
+      { "name": "The Handwriting Is Data Rule", "body": "La letra manuscrita solo contiene datos que alguien llenó; nunca titulares ni explicaciones.", "section": "typography" },
+      { "name": "The Flat Paper Rule", "body": "Los componentes dentro de una hoja no llevan sombra; la jerarquía se marca con reglas y color de papel.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mantener los tres papeles (bond, amarilla, rosa) como los únicos fondos de contenido.",
+      "Do usar azul de bolígrafo solo para datos llenados y rojo solo para folio y sello.",
+      "Do escribir en lenguaje llano y marcar todo contenido sin confirmar como pendiente en lugar de inventarlo.",
+      "Do aplicar hover solo en dispositivos con puntero fino y respetar prefers-reduced-motion.",
+      "Do mantener el texto principal sobre papel por encima de 4.5:1 de contraste."
+    ],
+    "donts": [
+      "Don't usar el rojo de sello como texto pequeño sobre la copia rosa.",
+      "Don't convertir el sistema en folklor decorativo (papel picado, lotería).",
+      "Don't usar sombras duras con desplazamiento sin desenfoque ni halos de color.",
+      "Don't poner letra manuscrita en titulares o en texto explicativo largo.",
+      "Don't inventar clientes, cifras, precios ni citas."
+    ]
+  }
+}
