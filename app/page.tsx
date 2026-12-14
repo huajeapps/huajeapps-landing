@@ -1,8 +1,17 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
+import { cacheLife } from "next/cache";
 import { Logo } from "./logo";
 import { NavMovil } from "./nav-movil";
 import { CTA_NAV, navegacion } from "./navegacion";
+
+// Año del copyright. Con Cache Components no se puede leer la fecha al
+// prerenderizar; se cachea (el valor solo cambia una vez al año).
+async function obtenerAnio() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
 
 // Los CTA son solo botones: su destino sigue sin definirse (ver PRODUCT.md).
 const CTA_SECUNDARIO = "Cuéntanos sobre tu empresa o proyecto";
@@ -146,7 +155,9 @@ function Flecha() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const anio = await obtenerAnio();
+
   return (
     <>
       <a className="saltar" href="#contenido">
@@ -407,7 +418,7 @@ export default function Home() {
           <p className="pie__giro">Desarrollo de software · Oaxaca, México</p>
         </div>
         <p className="pie__legal">
-          © {new Date().getFullYear()} HuajeApps. Todos los derechos reservados.
+          © {anio} HuajeApps. Todos los derechos reservados.
         </p>
       </footer>
     </>
