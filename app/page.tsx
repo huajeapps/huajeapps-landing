@@ -1,18 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { Logo } from "./logo";
+import { NavMovil } from "./nav-movil";
+import { CTA_NAV, navegacion } from "./navegacion";
 
 // Los CTA son solo botones: su destino sigue sin definirse (ver PRODUCT.md).
-const CTA_NAV = "Cotiza tu proyecto";
 const CTA_SECUNDARIO = "Cuéntanos sobre tu empresa o proyecto";
-
-const navegacion = [
-  { texto: "Inicio", ancla: "#inicio" },
-  { texto: "Nosotros", ancla: "#nosotros" },
-  { texto: "Servicios", ancla: "#servicios" },
-  { texto: "Proyectos", ancla: "#proyectos" },
-  { texto: "Contacto", ancla: "#contacto" },
-];
 
 const fichas = [
   {
@@ -177,6 +170,7 @@ export default function Home() {
           <button className="btn btn--azul nav__cta" type="button">
             {CTA_NAV}
           </button>
+          <NavMovil />
         </nav>
       </header>
 
