@@ -1,7 +1,62 @@
+/* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
+import { Logo } from "./logo";
 
-// El CTA es solo un botón: su destino sigue sin definirse (ver PRODUCT.md).
-const CTA = "Registrarme";
+// Los CTA son solo botones: su destino sigue sin definirse (ver PRODUCT.md).
+const CTA_NAV = "Cotiza tu proyecto";
+const CTA_SECUNDARIO = "Cuéntanos sobre tu empresa o proyecto";
+
+const navegacion = [
+  { texto: "Inicio", ancla: "#inicio" },
+  { texto: "Nosotros", ancla: "#nosotros" },
+  { texto: "Servicios", ancla: "#servicios" },
+  { texto: "Proyectos", ancla: "#proyectos" },
+  { texto: "Contacto", ancla: "#contacto" },
+];
+
+const fichas = [
+  {
+    clase: "arte__ficha--codigo",
+    tono: "verde",
+    icono: <path d="m9 17-5-5 5-5M15 7l5 5-5 5" />,
+  },
+  {
+    clase: "arte__ficha--grafica",
+    tono: "azul",
+    icono: <path d="M5 19V11M12 19V5M19 19v-5" />,
+  },
+  {
+    clase: "arte__ficha--nodos",
+    tono: "verde",
+    icono: (
+      <>
+        <circle cx="6" cy="18" r="2.6" />
+        <circle cx="18" cy="18" r="2.6" />
+        <circle cx="12" cy="6" r="2.6" />
+        <path d="M10.6 8.2 7.4 15.8M13.4 8.2l3.2 7.6" />
+      </>
+    ),
+  },
+  {
+    clase: "arte__ficha--grid",
+    tono: "azul",
+    icono: (
+      <>
+        <rect x="4" y="4" width="7" height="7" rx="2" />
+        <rect x="13" y="4" width="7" height="7" rx="2" />
+        <rect x="4" y="13" width="7" height="7" rx="2" />
+        <rect x="13" y="13" width="7" height="7" rx="2" />
+      </>
+    ),
+  },
+  {
+    clase: "arte__ficha--chat",
+    tono: "verde",
+    icono: (
+      <path d="M20 14.5a2.5 2.5 0 0 1-2.5 2.5H9l-4 3.5v-14A2.5 2.5 0 0 1 7.5 4h10A2.5 2.5 0 0 1 20 6.5Z" />
+    ),
+  },
+];
 
 const servicios = [
   {
@@ -77,50 +132,25 @@ const preguntas = [
   },
 ];
 
-function Marca({ className }: { className?: string }) {
-  return (
-    <span className={`marca ${className ?? ""}`}>
-      <svg
-        className="marca__signo"
-        viewBox="0 0 32 32"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path
-          d="M11 5 C6.5 7.5 6.5 24.5 11 27"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M21 5 C25.5 7.5 25.5 24.5 21 27"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M16 11.5 c2.9 0 4.6 2.3 4.6 5.1 0 3.1-2 5.4-4.6 5.4 s-4.6-2.3-4.6-5.4 c0-2.8 1.7-5.1 4.6-5.1 Z"
-          fill="currentColor"
-          opacity="0.9"
-        />
-        <path
-          d="M16 11.5 V8.2"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="marca__texto">
-        Huaje<b>Apps</b>
-      </span>
-    </span>
-  );
-}
-
 function Etiqueta({ children }: { children: ReactNode }) {
   return <span className="etiqueta">{children}</span>;
+}
+
+function Flecha() {
+  return (
+    <svg
+      className="flecha"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </svg>
+  );
 }
 
 export default function Home() {
@@ -132,25 +162,20 @@ export default function Home() {
 
       <header className="nav-zona">
         <nav className="nav" aria-label="Principal">
-          <a className="nav__marca" href="#inicio">
-            <Marca />
+          <a className="nav__marca" href="#inicio" aria-label="HuajeApps, inicio">
+            <Logo animado />
           </a>
           <ul className="nav__links">
-            <li>
-              <a href="#servicios">Servicios</a>
-            </li>
-            <li>
-              <a href="#proceso">Proceso</a>
-            </li>
-            <li>
-              <a href="#nosotros">Nosotros</a>
-            </li>
-            <li>
-              <a href="#preguntas">Preguntas</a>
-            </li>
+            {navegacion.map((l, i) => (
+              <li key={l.ancla}>
+                <a href={l.ancla} className={i === 0 ? "es-actual" : undefined}>
+                  {l.texto}
+                </a>
+              </li>
+            ))}
           </ul>
-          <button className="btn btn--oscuro nav__cta" type="button">
-            {CTA}
+          <button className="btn btn--azul nav__cta" type="button">
+            {CTA_NAV}
           </button>
         </nav>
       </header>
@@ -158,54 +183,80 @@ export default function Home() {
       <main id="contenido">
         {/* ---------- HERO ---------- */}
         <section className="hero" id="inicio">
-          <div className="hero__aura" aria-hidden="true">
+          <div className="hero__fondo" aria-hidden="true">
             <span className="aura aura--1" />
             <span className="aura aura--2" />
             <span className="aura aura--3" />
           </div>
 
-          <div className="hero__texto">
-            <Etiqueta>Estudio de software en Oaxaca</Etiqueta>
-            <h1 className="hero__titulo">
-              Software a la medida para que tu negocio{" "}
-              <em>trabaje mejor</em>
-            </h1>
+          <div className="hero__centro">
+            <span className="sello">
+              <img src="/marca/isotipo.svg" alt="" className="sello__signo" />
+              <span className="sello__raya" aria-hidden="true" />
+              <span className="sello__texto">Desarrollo de software</span>
+            </span>
+
+            <div className="hero__titular">
+              <h1 className="hero__titulo">
+                Facilitamos tus procesos con la mejor tecnología
+              </h1>
+
+              <div className="arte" aria-hidden="true">
+                <span className="arte__pastilla" />
+                {fichas.map((f) => (
+                  <span key={f.clase} className={`arte__ficha ${f.clase} es-${f.tono}`}>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      {f.icono}
+                    </svg>
+                  </span>
+                ))}
+              </div>
+            </div>
+
             <p className="hero__bajada">
-              Apps, sitios, tiendas en línea y sistemas internos. Partimos de lo
-              que hoy te quita tiempo y lo convertimos en algo que tu equipo usa
-              todos los días.
+              Creamos aplicaciones y sistemas a medida para simplificar la
+              administración de tu empresa.
             </p>
+
             <div className="hero__acciones">
-              <button className="btn btn--acento" type="button">
-                {CTA}
-              </button>
-              <a className="btn btn--linea" href="#servicios">
-                Ver servicios
+              <a className="btn btn--verde" href="#servicios">
+                Conoce nuestras apps
+                <Flecha />
               </a>
+              <button className="btn btn--linea" type="button">
+                {CTA_SECUNDARIO}
+              </button>
             </div>
           </div>
-
-          <p className="hero__pie">
-            <span className="punto" aria-hidden="true" />
-            Respondemos en menos de 24 horas hábiles
-          </p>
         </section>
 
-        {/* ---------- CLIENTES (marcador) ---------- */}
-        <section className="clientes" aria-labelledby="clientes-t">
-          <h2 id="clientes-t" className="clientes__intro">
-            Negocios que ya trabajan con nosotros
-          </h2>
-          <ul className="clientes__fila">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <li key={i} className="clientes__hueco">
-                logo de cliente
+        {/* ---------- PROYECTOS (marcador) ---------- */}
+        <section className="seccion" id="proyectos">
+          <header className="seccion__cab seccion__cab--centro">
+            <Etiqueta>Proyectos</Etiqueta>
+            <h2 className="seccion__titulo">Lo que hemos construido</h2>
+          </header>
+
+          <ul className="proyectos">
+            {[1, 2, 3].map((i) => (
+              <li key={i} className="proyecto">
+                <span className="proyecto__lienzo">captura del proyecto</span>
+                <h3 className="proyecto__titulo">Nombre del proyecto {i}</h3>
+                <p className="proyecto__texto">
+                  Qué necesitaba el cliente y qué se construyó.
+                </p>
               </li>
             ))}
           </ul>
-          <p className="aviso">
-            Marcador de posición: aquí van los logos de clientes reales cuando
-            los definas.
+          <p className="aviso aviso--centro">
+            Marcador de posición: aquí van tus proyectos reales con su captura.
           </p>
         </section>
 
@@ -229,8 +280,9 @@ export default function Home() {
                 La mayoría de las pymes no necesitan más aplicaciones. Necesitan
                 que las que ya usan dejen de estar desconectadas.
               </p>
-              <button className="btn btn--acento" type="button">
-                {CTA}
+              <button className="btn btn--verde" type="button">
+                {CTA_NAV}
+                <Flecha />
               </button>
             </article>
 
@@ -238,8 +290,8 @@ export default function Home() {
               <article className="panel panel--claro dato">
                 <h3 className="dato__titulo">Trato directo</h3>
                 <p className="dato__texto">
-                  Hablas con quien construye, no con un intermediario. Lo que
-                  te cotizamos es lo que se entrega, al precio que acordamos.
+                  Hablas con quien construye, no con un intermediario. Lo que te
+                  cotizamos es lo que se entrega, al precio que acordamos.
                 </p>
               </article>
               <article className="panel panel--claro">
@@ -261,9 +313,7 @@ export default function Home() {
         <section className="seccion" id="servicios">
           <header className="seccion__cab">
             <Etiqueta>Servicios</Etiqueta>
-            <h2 className="seccion__titulo">
-              Tres formas de resolverlo
-            </h2>
+            <h2 className="seccion__titulo">Tres formas de resolverlo</h2>
             <p className="seccion__bajada">
               No vendemos paquetes cerrados. Empezamos por el problema y de ahí
               sale lo que hay que construir.
@@ -339,7 +389,7 @@ export default function Home() {
         </section>
 
         {/* ---------- CIERRE ---------- */}
-        <section className="cierre" aria-labelledby="cierre-t">
+        <section className="cierre" id="contacto" aria-labelledby="cierre-t">
           <div className="cierre__aura" aria-hidden="true" />
           <h2 id="cierre-t" className="cierre__titulo">
             Cuéntanos qué te está quitando tiempo
@@ -348,20 +398,19 @@ export default function Home() {
             La primera conversación no cuesta nada y de ahí sale una propuesta
             concreta.
           </p>
-          <button className="btn btn--acento btn--grande" type="button">
-            {CTA}
+          <button className="btn btn--verde btn--grande" type="button">
+            {CTA_NAV}
+            <Flecha />
           </button>
         </section>
       </main>
 
       <footer className="pie">
         <div className="pie__fila">
-          <a className="pie__marca" href="#inicio">
-            <Marca />
+          <a className="pie__marca" href="#inicio" aria-label="HuajeApps, inicio">
+            <Logo />
           </a>
-          <p className="pie__giro">
-            Estudio de software · Oaxaca, México
-          </p>
+          <p className="pie__giro">Desarrollo de software · Oaxaca, México</p>
         </div>
         <p className="pie__legal">
           © {new Date().getFullYear()} HuajeApps. Todos los derechos reservados.
