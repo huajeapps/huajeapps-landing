@@ -8,6 +8,5 @@ export const navegacion = [
   { texto: "Inicio", ancla: "#inicio" },
   { texto: "Nosotros", ancla: "#nosotros" },
   { texto: "Servicios", ancla: "#servicios" },
-  { texto: "Proyectos", ancla: "#proyectos" },
   { texto: "Contacto", ancla: "#contacto" },
 ];

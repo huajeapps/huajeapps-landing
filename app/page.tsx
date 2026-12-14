@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { ReactNode } from "react";
 import { cacheLife } from "next/cache";
+import { FotoRotativa } from "./foto-rotativa";
 import { Logo } from "./logo";
 import { NavMovil } from "./nav-movil";
 import { CTA_NAV, navegacion } from "./navegacion";
@@ -60,29 +61,48 @@ const fichas = [
   },
 ];
 
-const servicios = [
-  {
-    n: "01",
-    titulo: "App móvil a medida",
-    texto:
-      "Una app hecha para tu negocio: para tus clientes, para tu equipo o para los dos. Pensada desde lo que hoy te quita tiempo.",
-    chips: ["iOS y Android", "Diseño de producto", "Publicación en tiendas"],
-  },
-  {
-    n: "02",
-    titulo: "Sitio web y tienda en línea",
-    texto:
-      "Tu página y tu tienda, para que te encuentren y te compren. Rápidas, claras y fáciles de actualizar por ti.",
-    chips: ["Sitio institucional", "Tienda en línea", "Pagos y envíos"],
-  },
-  {
-    n: "03",
-    titulo: "Sistema interno y automatización",
-    texto:
-      "Los procesos de tu negocio ordenados en un solo lugar, en vez de repartidos entre hojas de cálculo y WhatsApp.",
-    chips: ["Inventario y ventas", "Reportes", "Integraciones"],
-  },
-];
+const capacidades = {
+  izquierda: [
+    {
+      titulo: "Desarrollo a la medida",
+      texto:
+        "Creamos aplicaciones, sistemas y plataformas web que se adaptan a las necesidades de tu proyecto.",
+      icono: <IconoCodigo />,
+    },
+    {
+      titulo: "Automatización con n8n",
+      texto:
+        "Diseñamos flujos de trabajo inteligentes que conectan tus herramientas, eliminan tareas repetitivas y ahorran tiempo.",
+      icono: <IconoNodos />,
+    },
+    {
+      titulo: "Gestión y análisis de datos",
+      texto:
+        "Organizamos, procesamos y visualizamos tus datos para que tomes mejores decisiones.",
+      icono: <IconoDatos />,
+    },
+  ],
+  derecha: [
+    {
+      titulo: "Diseño de experiencias (UX/UI)",
+      texto:
+        "Diseñamos interfaces claras, funcionales y accesibles, pensadas en las personas que las usan.",
+      icono: <IconoVentana />,
+    },
+    {
+      titulo: "Seguridad y confianza",
+      texto:
+        "Implementamos buenas prácticas de seguridad, control de accesos y protección de datos en cada solución.",
+      icono: <IconoEscudo />,
+    },
+    {
+      titulo: "Integraciones",
+      texto:
+        "Conectamos tus sistemas y herramientas favoritas (CRMs, ERPs, APIs y más) para que todo funcione en conjunto.",
+      icono: <IconoCapas />,
+    },
+  ],
+};
 
 const proceso = [
   {
@@ -136,6 +156,119 @@ const preguntas = [
 
 function Etiqueta({ children }: { children: ReactNode }) {
   return <span className="etiqueta">{children}</span>;
+}
+
+function IconoSvg({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function IconoCodigo() {
+  return (
+    <IconoSvg>
+      <path d="m8 7-5 5 5 5" />
+      <path d="m16 7 5 5-5 5" />
+      <path d="m13.5 5-3 14" />
+    </IconoSvg>
+  );
+}
+
+function IconoNodos() {
+  return (
+    <IconoSvg>
+      <circle cx="6" cy="6" r="2.5" />
+      <circle cx="18" cy="12" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <path d="M8.3 7.1 15.7 10.9" />
+      <path d="M8.3 16.9 15.7 13.1" />
+    </IconoSvg>
+  );
+}
+
+function IconoDatos() {
+  return (
+    <IconoSvg>
+      <ellipse cx="12" cy="5.5" rx="7" ry="2.8" />
+      <path d="M5 5.5v13c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-13" />
+      <path d="M5 12c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8" />
+    </IconoSvg>
+  );
+}
+
+function IconoVentana() {
+  return (
+    <IconoSvg>
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <path d="M9.5 4v16" />
+      <path d="M6 8h.01M6 11h.01" />
+    </IconoSvg>
+  );
+}
+
+function IconoEscudo() {
+  return (
+    <IconoSvg>
+      <path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6L12 3Z" />
+      <path d="m9 12 2.2 2.2L15.5 10" />
+    </IconoSvg>
+  );
+}
+
+function IconoCapas() {
+  return (
+    <IconoSvg>
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 12.5 9 5 9-5" />
+      <path d="m3 17 9 5 9-5" />
+    </IconoSvg>
+  );
+}
+
+function IconoPin() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.6" />
+    </svg>
+  );
+}
+
+function IconoTienda() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M4 9.5 5.6 4h12.8L20 9.5" />
+      <path d="M4 9.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0" />
+      <path d="M5.5 12.5V20h13v-7.5" />
+      <path d="M10 20v-4.5h4V20" />
+    </svg>
+  );
 }
 
 function Flecha() {
@@ -242,109 +375,65 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* ---------- PROYECTOS (marcador) ---------- */}
-        <section className="seccion" id="proyectos">
-          <header className="seccion__cab seccion__cab--centro">
-            <Etiqueta>Proyectos</Etiqueta>
-            <h2 className="seccion__titulo">Lo que hemos construido</h2>
-          </header>
-
-          <ul className="proyectos">
-            {[1, 2, 3].map((i) => (
-              <li key={i} className="proyecto">
-                <span className="proyecto__lienzo">captura del proyecto</span>
-                <h3 className="proyecto__titulo">Nombre del proyecto {i}</h3>
-                <p className="proyecto__texto">
-                  Qué necesitaba el cliente y qué se construyó.
-                </p>
-              </li>
-            ))}
-          </ul>
-          <p className="aviso aviso--centro">
-            Marcador de posición: aquí van tus proyectos reales con su captura.
-          </p>
-        </section>
-
         {/* ---------- NOSOTROS ---------- */}
         <section className="seccion" id="nosotros">
-          <header className="seccion__cab">
-            <Etiqueta>Nosotros</Etiqueta>
-            <h2 className="seccion__titulo">
-              Un estudio chico que entiende negocios chicos
-            </h2>
-          </header>
-
           <div className="nosotros">
-            <article className="panel panel--oscuro nosotros__principal">
-              <div className="panel__aura" aria-hidden="true" />
-              <p className="panel__lugar">
-                <span className="punto" aria-hidden="true" />
-                Basados en Oaxaca, México
+            <div className="nosotros__fila nosotros__fila--intro">
+              <header>
+                <Etiqueta>Sobre nosotros</Etiqueta>
+                <h2 className="seccion__titulo">
+                  Una empresa 100%{" "}
+                  <span className="nosotros__acento">oaxaqueña</span>
+                </h2>
+              </header>
+              <p className="nosotros__intro">
+                En HuajeApps desarrollamos soluciones digitales a la medida, con
+                raíces en Oaxaca y el compromiso de impulsar el crecimiento de
+                negocios, academias y proyectos culturales.
               </p>
-              <p className="nosotros__frase">
-                La mayoría de las pymes no necesitan más aplicaciones. Necesitan
-                que las que ya usan dejen de estar desconectadas.
-              </p>
-              <button className="btn btn--verde" type="button">
-                {CTA_NAV}
-                <Flecha />
-              </button>
-            </article>
+            </div>
 
-            <div className="nosotros__lado">
-              <article className="panel panel--claro dato">
-                <h3 className="dato__titulo">Trato directo</h3>
-                <p className="dato__texto">
-                  Hablas con quien construye, no con un intermediario. Lo que te
-                  cotizamos es lo que se entrega, al precio que acordamos.
-                </p>
-              </article>
-              <article className="panel panel--claro">
-                <p className="cita">
-                  Espacio para un testimonio real de un cliente, con su nombre y
-                  su negocio.
-                </p>
-                <p className="cita__autor">
-                  <span className="cita__avatar" aria-hidden="true" />
-                  Nombre del cliente · Su negocio
-                </p>
-                <p className="aviso aviso--chico">Marcador de posición</p>
-              </article>
+            <div className="nosotros__fila">
+              <figure className="foto-tarjeta">
+                <FotoRotativa />
+                <span className="foto-tarjeta__lugar">
+                  <IconoPin />
+                  Oaxaca, México
+                </span>
+              </figure>
+
+              <div className="nosotros__lado">
+                <article className="panel panel--claro cifra">
+                  <div className="cifra__fila">
+                    <span className="cifra__icono" aria-hidden="true">
+                      <IconoTienda />
+                    </span>
+                    <span className="cifra__numero">5+</span>
+                    <p className="cifra__dato">
+                      Empresas y proyectos han confiado en nosotros.
+                    </p>
+                  </div>
+                  <p className="cifra__texto">
+                    Queremos que las empresas de nuestros clientes no se
+                    atasquen en ningún proceso, sino que avancen, crezcan y
+                    alcancen sus objetivos con tecnología útil y cercana.
+                  </p>
+                </article>
+
+                <article className="panel panel--claro testimonio">
+                  <span className="testimonio__avatar" aria-hidden="true" />
+                  <div className="testimonio__cuerpo">
+                    <blockquote className="testimonio__cita">
+                      Aquí va la opinión de un cliente real sobre su experiencia
+                      trabajando con HuajeApps.
+                    </blockquote>
+                    <p className="testimonio__autor">— Cliente Satisfecho</p>
+                    <p className="aviso aviso--chico">Marcador de posición</p>
+                  </div>
+                </article>
+              </div>
             </div>
           </div>
-        </section>
-
-        {/* ---------- SERVICIOS ---------- */}
-        <section className="seccion" id="servicios">
-          <header className="seccion__cab">
-            <Etiqueta>Servicios</Etiqueta>
-            <h2 className="seccion__titulo">Tres formas de resolverlo</h2>
-            <p className="seccion__bajada">
-              No vendemos paquetes cerrados. Empezamos por el problema y de ahí
-              sale lo que hay que construir.
-            </p>
-          </header>
-
-          <ul className="servicios">
-            {servicios.map((s) => (
-              <li key={s.n}>
-                <article className="panel panel--oscuro servicio">
-                  <span className="servicio__n" aria-hidden="true">
-                    {s.n}
-                  </span>
-                  <h3 className="servicio__titulo">{s.titulo}</h3>
-                  <p className="servicio__texto">{s.texto}</p>
-                  <ul className="chips">
-                    {s.chips.map((c) => (
-                      <li key={c} className="chip">
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            ))}
-          </ul>
         </section>
 
         {/* ---------- PROCESO ---------- */}
@@ -369,6 +458,54 @@ export default async function Home() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* ---------- SERVICIOS ---------- */}
+        <section className="seccion" id="servicios">
+          <header className="seccion__cab seccion__cab--centro">
+            <Etiqueta>Servicios</Etiqueta>
+            <h2 className="seccion__titulo">Lo que hacemos</h2>
+          </header>
+
+          <div className="hub">
+            <ul className="hub__col hub__col--izquierda">
+              {capacidades.izquierda.map((c) => (
+                <li key={c.titulo} className="hub__item">
+                  <article className="panel panel--claro hub__tarjeta">
+                    <span className="hub__icono" aria-hidden="true">
+                      {c.icono}
+                    </span>
+                    <h3 className="hub__titulo">{c.titulo}</h3>
+                    <p className="hub__texto">{c.texto}</p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hub__nucleo" aria-hidden="true">
+              <img
+                className="hub__isotipo"
+                src="/marca/isotipo.svg"
+                alt=""
+                width={512}
+                height={512}
+              />
+            </div>
+
+            <ul className="hub__col hub__col--derecha">
+              {capacidades.derecha.map((c) => (
+                <li key={c.titulo} className="hub__item">
+                  <article className="panel panel--claro hub__tarjeta">
+                    <span className="hub__icono" aria-hidden="true">
+                      {c.icono}
+                    </span>
+                    <h3 className="hub__titulo">{c.titulo}</h3>
+                    <p className="hub__texto">{c.texto}</p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* ---------- PREGUNTAS ---------- */}
