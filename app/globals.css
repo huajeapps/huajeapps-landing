@@ -142,7 +142,22 @@ a {
   transition:
     transform 0.18s var(--ease),
     box-shadow 0.18s var(--ease),
-    filter 0.18s var(--ease);
+    filter 0.18s var(--ease),
+    color 0.3s var(--ease);
+}
+
+/* Relleno oscuro: está listo debajo del texto y se revela al pasar el mouse,
+   subiendo desde abajo. */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -1px; /* tapa el filo del degradado de abajo */
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--tinta);
+  clip-path: inset(100% 0 0 0 round 999px);
+  transition: clip-path 0.38s var(--ease);
+  pointer-events: none;
 }
 
 /* brillo superior: lo que da la sensación de volumen */
@@ -157,6 +172,7 @@ a {
     rgb(255 255 255 / 0)
   );
   pointer-events: none;
+  transition: opacity 0.2s var(--ease);
 }
 
 .btn--verde {
@@ -231,6 +247,33 @@ a {
 }
 .btn:hover .flecha {
   transform: translateX(3px);
+}
+
+/* Al pasar el mouse (o enfocar con teclado) el botón se llena de --tinta. */
+.btn:focus-visible::after {
+  clip-path: inset(0 0 0 0 round 999px);
+}
+.btn:focus-visible {
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover::after {
+    clip-path: inset(0 0 0 0 round 999px);
+  }
+  .btn:hover {
+    color: #fff;
+  }
+  /* El brillo y el resplandor de color sobran sobre el fondo oscuro. */
+  .btn:hover::before {
+    opacity: 0;
+  }
+  .btn--verde:hover,
+  .btn--azul:hover,
+  .btn--linea:hover {
+    box-shadow:
+      0 2px 4px rgb(13 21 38 / 0.2),
+      0 14px 28px -10px rgb(13 21 38 / 0.5);
+  }
 }
 
 /* ---------- piezas chicas ---------- */
@@ -1807,30 +1850,63 @@ a {
   margin-top: 2rem;
 }
 .proceso__boton {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 3.4rem;
   height: 3.4rem;
-  border: 1px solid transparent;
+  border: 1px solid var(--linea);
   border-radius: 50%;
-  background: var(--tinta);
-  color: #fff;
+  background: #fff;
+  color: var(--tinta);
   cursor: pointer;
   transition:
     transform 0.16s var(--ease),
-    background-color 0.2s var(--ease),
-    color 0.2s var(--ease);
+    color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+/* Relleno --tinta que sube desde abajo al pasar el mouse. */
+.proceso__boton::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--tinta);
+  clip-path: inset(100% 0 0 0 round 50%);
+  transition: clip-path 0.38s var(--ease);
 }
 .proceso__boton svg {
   width: 1.3rem;
   height: 1.3rem;
+  transition: transform 0.25s var(--ease);
 }
 .proceso__boton:active {
   transform: scale(0.95);
 }
+.proceso__boton:focus-visible:not([aria-disabled="true"])::after {
+  clip-path: inset(0 0 0 0 round 50%);
+}
+.proceso__boton:focus-visible:not([aria-disabled="true"]) {
+  color: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .proceso__boton:hover:not([aria-disabled="true"])::after {
+    clip-path: inset(0 0 0 0 round 50%);
+  }
+  .proceso__boton:hover:not([aria-disabled="true"]) {
+    color: #fff;
+  }
+  .proceso__boton[aria-label="Paso siguiente"]:hover:not([aria-disabled="true"]) svg {
+    transform: translateX(2px);
+  }
+  .proceso__boton[aria-label="Paso anterior"]:hover:not([aria-disabled="true"]) svg {
+    transform: translateX(-2px);
+  }
+}
+/* Deshabilitado: sin relleno ni movimiento, la flecha en gris. */
 .proceso__boton[aria-disabled="true"] {
-  border-color: var(--linea);
-  background: #fff;
   color: rgb(13 21 38 / 0.3);
   cursor: default;
 }
