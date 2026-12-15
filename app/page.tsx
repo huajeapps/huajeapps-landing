@@ -4,6 +4,8 @@ import { cacheLife } from "next/cache";
 import { FotoRotativa } from "./foto-rotativa";
 import { Logo } from "./logo";
 import { NavMovil } from "./nav-movil";
+import { ProcesoCarrusel } from "./proceso-carrusel";
+import { TransicionProcesos } from "./transicion-procesos";
 import { CTA_NAV, navegacion } from "./navegacion";
 
 // Año del copyright. Con Cache Components no se puede leer la fecha al
@@ -110,24 +112,32 @@ const proceso = [
     titulo: "Entendemos tu negocio",
     texto:
       "Una conversación para ver cómo trabajas hoy y dónde se te va el tiempo. Sin tecnicismos.",
+    pildora: "1 A 3 DÍAS",
+    icono: <IconoLupa />,
   },
   {
     n: "02",
     titulo: "Definimos el alcance",
     texto:
       "Te decimos qué se puede hacer, en qué orden y cuánto cuesta, antes de escribir una línea de código.",
+    pildora: "3 A 5 DÍAS",
+    icono: <IconoDocumento />,
   },
   {
     n: "03",
     titulo: "Construimos por partes",
     texto:
       "Entregas cada pocas semanas, para que lo veas funcionando y lo corrijamos temprano.",
+    pildora: "SEGÚN ALCANCE",
+    icono: <IconoBloques />,
   },
   {
     n: "04",
     titulo: "Lo dejamos andando",
     texto:
       "Lo ponemos en línea, te enseñamos a usarlo y te acompañamos después de la entrega.",
+    pildora: "1 SEMANA",
+    icono: <IconoCohete />,
   },
 ];
 
@@ -232,6 +242,77 @@ function IconoCapas() {
       <path d="m3 12.5 9 5 9-5" />
       <path d="m3 17 9 5 9-5" />
     </IconoSvg>
+  );
+}
+
+function IconoLupa() {
+  return (
+    <IconoSvg>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20.5 20.5-4.6-4.6" />
+    </IconoSvg>
+  );
+}
+
+function IconoDocumento() {
+  return (
+    <IconoSvg>
+      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
+      <path d="M14 3v5h5" />
+      <path d="M9 13h6M9 17h6" />
+    </IconoSvg>
+  );
+}
+
+function IconoBloques() {
+  return (
+    <IconoSvg>
+      <rect x="8" y="3.5" width="8" height="6.5" rx="1.4" />
+      <rect x="3" y="14" width="8" height="6.5" rx="1.4" />
+      <rect x="13" y="14" width="8" height="6.5" rx="1.4" />
+    </IconoSvg>
+  );
+}
+
+function IconoCohete() {
+  return (
+    <IconoSvg>
+      <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z" />
+      <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z" />
+      <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+      <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+    </IconoSvg>
+  );
+}
+
+function IconoLinkedin() {
+  return (
+    <IconoSvg>
+      <rect x="3" y="3" width="18" height="18" rx="3" />
+      <path d="M8 10.5V16M8 7.6h.01M12 16v-5.5M12 13a2.5 2.5 0 0 1 5 0v3" />
+    </IconoSvg>
+  );
+}
+
+function IconoGithub() {
+  return (
+    <IconoSvg>
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </IconoSvg>
+  );
+}
+
+// Marcadores: todavía no hay enlaces reales. Cuando los haya, pasan a <a>.
+function Redes({ redes }: { redes: ReactNode[] }) {
+  return (
+    <>
+      {redes.map((icono, i) => (
+        <span key={i} className="integrante__red" aria-hidden="true">
+          {icono}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -437,27 +518,60 @@ export default async function Home() {
         </section>
 
         {/* ---------- PROCESO ---------- */}
-        <section className="seccion seccion--banda" id="proceso">
-          <header className="seccion__cab">
-            <Etiqueta>Proceso</Etiqueta>
-            <h2 className="seccion__titulo">Cómo trabajamos</h2>
-            <p className="seccion__bajada">
-              Cuatro pasos, sin letras chiquitas. Sabes qué sigue en cada
-              momento.
-            </p>
+        <section className="seccion seccion--proceso" id="proceso">
+          <ProcesoCarrusel
+            etiqueta={<Etiqueta>Proceso</Etiqueta>}
+            pasos={proceso}
+          />
+        </section>
+
+        {/* ---------- DIGITALIZACIÓN ---------- */}
+        <TransicionProcesos />
+
+        {/* ---------- EQUIPO ---------- */}
+        <section className="equipo" id="equipo" aria-labelledby="equipo-t">
+          <span className="equipo__luz" aria-hidden="true" />
+
+          <header className="equipo__cab">
+            <span className="equipo__pildora">Nuestro equipo</span>
+            <h2 className="equipo__titulo" id="equipo-t">
+              <span className="equipo__linea">Las personas detrás</span>{" "}
+              <span className="equipo__linea">de cada proyecto</span>
+            </h2>
           </header>
 
-          <ol className="proceso">
-            {proceso.map((p) => (
-              <li key={p.n} className="paso">
-                <span className="paso__n" aria-hidden="true">
-                  {p.n}
-                </span>
-                <h3 className="paso__titulo">{p.titulo}</h3>
-                <p className="paso__texto">{p.texto}</p>
+          <ul className="equipo__rejilla">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <li key={n} className="integrante">
+                <img
+                  className="integrante__foto"
+                  src={`/equipo/persona-${((n - 1) % 5) + 1}.png`}
+                  alt=""
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                />
+                <div className="integrante__pie">
+                  <div className="integrante__datos">
+                    <p className="integrante__nombre">Nombre del integrante</p>
+                    <p className="integrante__rol">Rol en el equipo</p>
+                  </div>
+                  <div className="integrante__redes">
+                    <Redes
+                      redes={[
+                        <IconoLinkedin key="in" />,
+                        <IconoGithub key="gh" />,
+                      ]}
+                    />
+                  </div>
+                </div>
               </li>
             ))}
-          </ol>
+          </ul>
+
+          <p className="aviso equipo__aviso">
+            Marcador de posición: fotos, nombres y roles del equipo
+          </p>
         </section>
 
         {/* ---------- SERVICIOS ---------- */}
