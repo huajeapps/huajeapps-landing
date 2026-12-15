@@ -1817,6 +1817,146 @@ a {
   }
 }
 
+/* ---------- clientes ---------- */
+
+/* [ < ]  [ ventana con la cinta ]  [ > ] */
+.clientes__fila {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  margin-top: clamp(1.2rem, 3vw, 2rem);
+}
+
+.clientes__corchete {
+  flex: none;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--verde);
+}
+
+/* Relleno vertical para que el overflow no recorte la sombra de los logos. */
+.clientes__ventana {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 1rem 3rem;
+  margin-block: -1rem -3rem;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+}
+
+.clientes__cinta {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: cinta-clientes 30s linear infinite;
+}
+@keyframes cinta-clientes {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .clientes__cinta:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Cada logo lleva su separación (margin) y no un gap: así la cinta mide
+   exactamente el doble de una mitad y el bucle no tiene salto. */
+.clientes__logo {
+  flex: none;
+  width: 8rem;
+  height: 8rem;
+  margin-right: 3rem;
+  /* Los PNG ya traen el círculo blanco recortado: sin fondo ni radio propios.
+     drop-shadow sigue el contorno del círculo, no un cuadrado. */
+  filter: drop-shadow(0 2px 6px rgb(13 21 38 / 0.06))
+    drop-shadow(0 16px 24px rgb(13 21 38 / 0.16));
+}
+.clientes__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Salto al seleccionar un logo: el círculo (con el logo dentro) se eleva,
+   cae con un leve aplastamiento y se asienta. La cinta se pausa mientras
+   tanto, así que el salto se ve en el mismo sitio. */
+.clientes__logo {
+  transform-origin: 50% 100%;
+}
+@keyframes salto-logo {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+  30% {
+    transform: translateY(-16px) scale(1.03, 1.03);
+    filter: drop-shadow(0 2px 6px rgb(13 21 38 / 0.05))
+      drop-shadow(0 26px 24px rgb(13 21 38 / 0.12));
+  }
+  58% {
+    transform: translateY(0) scale(1.03, 0.96);
+  }
+  78% {
+    transform: translateY(-4px) scale(0.99, 1.01);
+  }
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .clientes__logo:hover {
+    animation: salto-logo 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+/* En pantallas táctiles el salto responde al toque. */
+.clientes__logo:active {
+  animation: salto-logo 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 639px) {
+  .clientes__corchete {
+    font-size: 2.2rem;
+  }
+  .clientes__logo {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+}
+
+/* Sin movimiento: la cinta no se mueve, así que se muestra una sola vuelta,
+   centrada y completa (sin logos cortados ni duplicados). */
+@media (prefers-reduced-motion: reduce) {
+  .clientes__ventana {
+    mask-image: none;
+  }
+  .clientes__cinta {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .clientes__logo {
+    margin-right: 0;
+  }
+  .clientes__logo[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* ---------- proceso (carrusel) ---------- */
 
 /* La sección ocupa todo el ancho: el relleno izquierdo la alinea con el resto
@@ -2129,25 +2269,6 @@ a {
   text-align: center;
   overflow: hidden;
   isolation: isolate;
-}
-
-.cierre__aura {
-  position: absolute;
-  z-index: -1;
-  width: 50rem;
-  height: 32rem;
-  left: 50%;
-  bottom: -19rem;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background:
-    radial-gradient(closest-side, rgb(0 84 253 / 0.9) 0%, rgb(0 84 253 / 0) 70%),
-    radial-gradient(
-      closest-side at 30% 40%,
-      rgb(74 186 0 / 0.55) 0%,
-      rgb(74 186 0 / 0) 70%
-    );
-  filter: blur(55px);
 }
 
 .cierre__titulo {

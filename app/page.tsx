@@ -141,6 +141,20 @@ const proceso = [
   },
 ];
 
+// Logos de public/clientes/. El alt sale del nombre del archivo; si alguno no
+// es el nombre real del negocio, se corrige aquí.
+const clientes = [
+  { nombre: "Akualina", src: "/clientes/akualina.png" },
+  { nombre: "Casa Lula", src: "/clientes/casa-lula.png" },
+  { nombre: "Fera", src: "/clientes/fera.png" },
+  { nombre: "AM", src: "/clientes/am.png" },
+  { nombre: "Emblema floral", src: "/clientes/emblema-floral.png" },
+  { nombre: "Mano musical", src: "/clientes/mano-musical.png" },
+];
+
+// Cuántas veces se repite el conjunto en cada mitad de la cinta.
+const REPETICIONES_CLIENTES = 2;
+
 const preguntas = [
   {
     p: "¿Cuánto cuesta un proyecto?",
@@ -574,6 +588,48 @@ export default async function Home() {
           </p>
         </section>
 
+        {/* ---------- CLIENTES ---------- */}
+        <section className="seccion clientes" id="clientes">
+          <header className="seccion__cab seccion__cab--centro">
+            <Etiqueta>Clientes</Etiqueta>
+            <h2 className="seccion__titulo">Negocios que ya confiaron en nosotros</h2>
+          </header>
+
+          {/* Los corchetes de la marca contienen la cinta de logos. */}
+          <div className="clientes__fila">
+            <span className="clientes__corchete" aria-hidden="true">
+              &lt;
+            </span>
+            <div className="clientes__ventana">
+              {/* La cinta repite el conjunto dos veces (mitades idénticas) y
+                  cada mitad lo repite lo suficiente para ser más ancha que la
+                  ventana: así translateX(-50%) cierra el ciclo sin salto. */}
+              <ul className="clientes__cinta">
+                {Array.from({ length: 2 * REPETICIONES_CLIENTES }).flatMap(
+                  (_, vuelta) =>
+                    clientes.map((c) => (
+                      <li
+                        key={`${vuelta}-${c.src}`}
+                        className="clientes__logo"
+                        aria-hidden={vuelta > 0 ? true : undefined}
+                      >
+                        <img
+                          src={c.src}
+                          alt={c.nombre}
+                          width={320}
+                          height={320}
+                        />
+                      </li>
+                    )),
+                )}
+              </ul>
+            </div>
+            <span className="clientes__corchete" aria-hidden="true">
+              &gt;
+            </span>
+          </div>
+        </section>
+
         {/* ---------- SERVICIOS ---------- */}
         <section className="seccion" id="servicios">
           <header className="seccion__cab seccion__cab--centro">
@@ -646,7 +702,6 @@ export default async function Home() {
 
         {/* ---------- CIERRE ---------- */}
         <section className="cierre" id="contacto" aria-labelledby="cierre-t">
-          <div className="cierre__aura" aria-hidden="true" />
           <h2 id="cierre-t" className="cierre__titulo">
             Cuéntanos qué te está quitando tiempo
           </h2>
