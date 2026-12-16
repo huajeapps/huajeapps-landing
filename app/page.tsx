@@ -17,6 +17,10 @@ async function obtenerAnio() {
 }
 
 // Los CTA son solo botones: su destino sigue sin definirse (ver PRODUCT.md).
+// El equipo aún no tiene fotos ni nombres reales. En false el HTML ni siquiera
+// se genera; para mostrarlo de nuevo basta cambiarlo a true.
+const MOSTRAR_EQUIPO = false;
+
 const CTA_SECUNDARIO = "Cuéntanos sobre tu empresa o proyecto";
 
 const fichas = [
@@ -330,23 +334,6 @@ function Redes({ redes }: { redes: ReactNode[] }) {
   );
 }
 
-function IconoPin() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" />
-      <circle cx="12" cy="10" r="2.6" />
-    </svg>
-  );
-}
-
 function IconoTienda() {
   return (
     <svg
@@ -416,10 +403,9 @@ export default async function Home() {
       <main id="contenido">
         {/* ---------- HERO ---------- */}
         <section className="hero" id="inicio">
-          <div className="hero__fondo" aria-hidden="true">
-            <span className="aura aura--1" />
-            <span className="aura aura--2" />
-            <span className="aura aura--3" />
+          <div className="hero__rejilla" aria-hidden="true">
+            <span className="hero__lineas hero__lineas--v" />
+            <span className="hero__lineas hero__lineas--h" />
           </div>
 
           <div className="hero__centro">
@@ -482,19 +468,15 @@ export default async function Home() {
                 </h2>
               </header>
               <p className="nosotros__intro">
-                En HuajeApps desarrollamos soluciones digitales a la medida, con
-                raíces en Oaxaca y el compromiso de impulsar el crecimiento de
-                negocios, academias y proyectos culturales.
+                Hacemos software a la medida y apps listas para usar. Te
+                acompañamos desde la primera idea hasta que tu equipo lo usa
+                todos los días.
               </p>
             </div>
 
             <div className="nosotros__fila">
               <figure className="foto-tarjeta">
                 <FotoRotativa />
-                <span className="foto-tarjeta__lugar">
-                  <IconoPin />
-                  Oaxaca, México
-                </span>
               </figure>
 
               <div className="nosotros__lado">
@@ -543,6 +525,7 @@ export default async function Home() {
         <TransicionProcesos />
 
         {/* ---------- EQUIPO ---------- */}
+        {MOSTRAR_EQUIPO && (
         <section className="equipo" id="equipo" aria-labelledby="equipo-t">
           <span className="equipo__luz" aria-hidden="true" />
 
@@ -587,6 +570,7 @@ export default async function Home() {
             Marcador de posición: fotos, nombres y roles del equipo
           </p>
         </section>
+        )}
 
         {/* ---------- CLIENTES ---------- */}
         <section className="seccion clientes" id="clientes">
