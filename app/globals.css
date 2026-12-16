@@ -1484,6 +1484,17 @@ a {
   margin-inline: auto;
 }
 
+/* Centinela del cambio de estado en móvil: invisible, va del punto de cambio
+   (45 % de la sección) hasta abajo. */
+.digi__centinela {
+  position: absolute;
+  top: 45%;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  pointer-events: none;
+}
+
 /* Los dos estados comparten la misma celda: no hay salto de altura. */
 .digi__estado {
   grid-area: 1 / 1;
@@ -1843,6 +1854,7 @@ a {
 .clientes__fila {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: clamp(0.5rem, 2vw, 1.5rem);
   margin-top: clamp(1.2rem, 3vw, 2rem);
 }
@@ -1856,9 +1868,12 @@ a {
 }
 
 /* Relleno vertical para que el overflow no recorte la sombra de los logos. */
+/* Con dos copias, una copia (6 × 11rem = 66rem) debe ser al menos tan ancha
+   como la ventana; si no, al final del ciclo se ve un hueco. */
 .clientes__ventana {
   flex: 1;
   min-width: 0;
+  max-width: 66rem;
   overflow: hidden;
   padding-block: 1rem 3rem;
   margin-block: -1rem -3rem;

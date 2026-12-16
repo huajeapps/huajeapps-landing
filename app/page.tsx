@@ -156,9 +156,6 @@ const clientes = [
   { nombre: "Mano musical", src: "/clientes/mano-musical.png" },
 ];
 
-// Cuántas veces se repite el conjunto en cada mitad de la cinta.
-const REPETICIONES_CLIENTES = 2;
-
 const preguntas = [
   {
     p: "¿Cuánto cuesta un proyecto?",
@@ -585,26 +582,24 @@ export default async function Home() {
               &lt;
             </span>
             <div className="clientes__ventana">
-              {/* La cinta repite el conjunto dos veces (mitades idénticas) y
-                  cada mitad lo repite lo suficiente para ser más ancha que la
-                  ventana: así translateX(-50%) cierra el ciclo sin salto. */}
+              {/* Dos copias idénticas: translateX(-50%) cierra el ciclo sin
+                  salto. Solo la primera se anuncia; la copia va oculta. */}
               <ul className="clientes__cinta">
-                {Array.from({ length: 2 * REPETICIONES_CLIENTES }).flatMap(
-                  (_, vuelta) =>
-                    clientes.map((c) => (
-                      <li
-                        key={`${vuelta}-${c.src}`}
-                        className="clientes__logo"
-                        aria-hidden={vuelta > 0 ? true : undefined}
-                      >
-                        <img
-                          src={c.src}
-                          alt={c.nombre}
-                          width={320}
-                          height={320}
-                        />
-                      </li>
-                    )),
+                {[0, 1].flatMap((copia) =>
+                  clientes.map((c) => (
+                    <li
+                      key={`${copia}-${c.src}`}
+                      className="clientes__logo"
+                      aria-hidden={copia === 1 ? true : undefined}
+                    >
+                      <img
+                        src={c.src}
+                        alt={copia === 1 ? "" : c.nombre}
+                        width={320}
+                        height={320}
+                      />
+                    </li>
+                  )),
                 )}
               </ul>
             </div>

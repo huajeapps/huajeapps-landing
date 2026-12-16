@@ -98,6 +98,7 @@ function Fichas({
 
 export function TransicionProcesos() {
   const seccion = useRef<HTMLElement>(null);
+  const centinela = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<1 | 2>(1);
   const [reducido, setReducido] = useState(false);
 
@@ -117,25 +118,22 @@ export function TransicionProcesos() {
       if (reducir.matches) return;
 
       if (compacto.matches) {
-        // Móvil: sin sticky. Cuando la sección está al 60 % visible se pasa al
-        // estado 2, con una pausa para poder leer el primero.
-        let temporizador: ReturnType<typeof setTimeout> | undefined;
+        // Móvil: sin sticky. El centinela empieza en el punto de cambio y la
+        // raíz es la línea central de la pantalla. Si el borde superior del
+        // centinela ya pasó arriba del centro, toca el estado 2; si está
+        // abajo, el 1. Funciona igual bajando que subiendo.
+        const marca = centinela.current;
+        if (!marca) return;
         const observador = new IntersectionObserver(
           ([entrada]) => {
-            clearTimeout(temporizador);
-            if (entrada.intersectionRatio >= 0.6) {
-              temporizador = setTimeout(() => setEstado(2), 1600);
-            } else if (entrada.intersectionRatio === 0) {
-              setEstado(1);
-            }
+            const centro =
+              entrada.rootBounds?.top ?? window.innerHeight / 2;
+            setEstado(entrada.boundingClientRect.top < centro ? 2 : 1);
           },
-          { threshold: [0, 0.6] },
+          { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
         );
-        observador.observe(el);
-        limpiar = () => {
-          clearTimeout(temporizador);
-          observador.disconnect();
-        };
+        observador.observe(marca);
+        limpiar = () => observador.disconnect();
         return;
       }
 
@@ -179,6 +177,7 @@ export function TransicionProcesos() {
 
   return (
     <section ref={seccion} className="digi" id="digitalizacion">
+      <div ref={centinela} className="digi__centinela" aria-hidden="true" />
       <div className="digi__escenario">
         {/* ---------- Estado 1: procesos tradicionales ---------- */}
         <div
