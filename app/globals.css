@@ -1592,8 +1592,8 @@ a {
   object-fit: contain;
 }
 
-/* Móvil (y movimiento reducido): fichas en rejilla arriba del texto. */
-@media (max-width: 899.98px), (prefers-reduced-motion: reduce) {
+/* Escritorio con movimiento reducido: fichas en rejilla arriba del texto. */
+@media (min-width: 900px) and (prefers-reduced-motion: reduce) {
   .digi__estado {
     grid-template-columns: repeat(4, var(--lado-ficha, 4rem));
     justify-content: center;
@@ -1614,28 +1614,105 @@ a {
     order: 1;
     margin-top: 1.6rem;
   }
-  .digi__titulo {
-    font-size: clamp(1.9rem, 7vw, 2.6rem);
-  }
 }
 
+/* Celular: las fichas rodean el contenido, pero solo en dos bandas: la de
+   arriba, a la altura de la etiqueta (una por lado), y la de abajo, a la
+   altura del botón (dos por lado, escalonadas; la de afuera más baja). Nunca
+   a los costados del titular ni del párrafo, que van a ancho completo.
+   Cada estado es el contenedor: las fichas se posicionan respecto a él.
+   170vh: en pantalla chica 220vh se siente eterno. El escenario sigue en
+   100svh (la altura estable, sin la barra del navegador). */
 @media (max-width: 899.98px) {
-  /* 4 columnas siempre caben: en pantallas angostas las fichas se encogen.
-     170vh: en pantalla chica 220vh se siente eterno. El escenario sigue en
-     100svh (la altura estable, sin la barra del navegador). */
   .digi {
-    --lado-ficha: min(4rem, calc((100vw - 5.7rem) / 4));
     min-height: 170vh;
   }
-  .digi__estado {
+  /* 9rem arriba: la barra fija (~4.5rem más su margen) no tapa la banda de
+     arriba ni al llegar desde el menú ni mientras la sección está fija. */
+  .digi__escenario {
+    width: calc(100% - 1rem);
+    padding: 9rem 0 1rem;
     align-content: center;
+  }
+  .digi__estado {
+    /* Espacio bajo el botón para la ficha de afuera, que baja más. Los
+       márgenes cuentan con los 9px que sube cada ficha al flotar. */
+    --pie: 4.2rem;
+    position: relative;
+    display: block;
+    align-self: center;
+    padding: 1.5rem 0 var(--pie);
+  }
+  .digi__estado--2 {
+    --pie: 4.6rem;
+  }
+  .digi__fichas {
+    display: contents;
+  }
+  .digi__fichas--izq .digi__ficha,
+  .digi__fichas--der .digi__ficha {
+    --lado-ficha: 3.2rem;
+    position: absolute;
+    margin: 0;
   }
   .digi__ficha-cuerpo {
     --lado: var(--lado-ficha);
-    border-radius: 1.1rem;
+    border-radius: 1rem;
   }
   .digi__ficha-cuerpo img {
-    padding: 0.7rem;
+    padding: 0.6rem;
+  }
+
+  /* Banda de arriba: pegadas a los bordes, la derecha 8px más abajo. */
+  .digi__fichas .digi__ficha:nth-child(1) {
+    --lado-ficha: 3.6rem;
+    top: 0.4rem;
+  }
+  .digi__fichas--izq .digi__ficha:nth-child(1) {
+    left: 0;
+  }
+  .digi__fichas--der .digi__ficha:nth-child(1) {
+    top: 0.9rem;
+    right: 0;
+  }
+
+  /* Banda de abajo. La de adentro queda junto al botón (centrada en su
+     altura), sin pasar de un botón de 14.5rem; la de afuera, en el borde y
+     una ficha más abajo. */
+  .digi__fichas .digi__ficha:nth-child(2) {
+    bottom: calc(var(--pie) + 0.2rem);
+  }
+  .digi__fichas--izq .digi__ficha:nth-child(2) {
+    left: max(0px, calc(50% - 7.25rem - 0.75rem - 3.2rem));
+  }
+  .digi__fichas--der .digi__ficha:nth-child(2) {
+    right: max(0px, calc(50% - 7.25rem - 0.75rem - 3.2rem));
+  }
+  .digi__fichas .digi__ficha:nth-child(3) {
+    bottom: calc(var(--pie) - 3.9rem);
+  }
+  .digi__fichas--izq .digi__ficha:nth-child(3) {
+    left: 0;
+  }
+  .digi__fichas--der .digi__ficha:nth-child(3) {
+    right: 0;
+  }
+  /* Séptima ficha (solo en soluciones): al centro, debajo del botón, entre
+     las dos de afuera. A los lados no cabe una tercera por lado. */
+  .digi__fichas--izq .digi__ficha:nth-child(4) {
+    bottom: 0;
+    left: calc(50% - 1.6rem);
+  }
+
+  .digi__texto {
+    padding-inline: 0.5rem;
+  }
+  /* Aire extra entre la etiqueta y el titular para la ficha de la derecha. */
+  .digi__texto .etiqueta {
+    margin-bottom: 0.5rem;
+  }
+  .digi__titulo {
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
   }
 }
 
@@ -1648,6 +1725,7 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .digi {
     min-height: auto;
+    scroll-margin-top: 7rem;
   }
   .digi__escenario {
     position: static;
