@@ -98,7 +98,6 @@ function Fichas({
 
 export function TransicionProcesos() {
   const seccion = useRef<HTMLElement>(null);
-  const centinela = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<1 | 2>(1);
   const [reducido, setReducido] = useState(false);
 
@@ -107,7 +106,6 @@ export function TransicionProcesos() {
     if (!el) return;
 
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const compacto = window.matchMedia("(max-width: 899.98px)");
     let limpiar = () => {};
 
     const configurar = () => {
@@ -117,32 +115,17 @@ export function TransicionProcesos() {
       // Sin movimiento: los dos bloques se ven completos, no hay estado.
       if (reducir.matches) return;
 
-      if (compacto.matches) {
-        // Móvil: sin sticky. El centinela empieza en el punto de cambio y la
-        // raíz es la línea central de la pantalla. Si el borde superior del
-        // centinela ya pasó arriba del centro, toca el estado 2; si está
-        // abajo, el 1. Funciona igual bajando que subiendo.
-        const marca = centinela.current;
-        if (!marca) return;
-        const observador = new IntersectionObserver(
-          ([entrada]) => {
-            const centro =
-              entrada.rootBounds?.top ?? window.innerHeight / 2;
-            setEstado(entrada.boundingClientRect.top < centro ? 2 : 1);
-          },
-          { rootMargin: "-50% 0px -50% 0px", threshold: 0 },
-        );
-        observador.observe(marca);
-        limpiar = () => observador.disconnect();
-        return;
-      }
-
-      // Escritorio: el avance de scroll (0 a 1) decide el estado.
+      // Escritorio y móvil: la sección es alta, el escenario queda fijo
+      // (sticky) y el avance de scroll (0 a 1) decide el estado.
       let cuadro = 0;
       const calcular = () => {
         cuadro = 0;
         const arriba = el.getBoundingClientRect().top + window.scrollY;
-        const recorrido = el.offsetHeight - window.innerHeight;
+        // El escenario mide 100svh: su altura (no innerHeight, que cambia
+        // con la barra del navegador en móvil) marca cuánto dura lo fijo.
+        const escenario = el.firstElementChild as HTMLElement | null;
+        const alto = escenario?.offsetHeight ?? window.innerHeight;
+        const recorrido = el.offsetHeight - alto;
         const avance =
           recorrido > 0
             ? Math.min(1, Math.max(0, (window.scrollY - arriba) / recorrido))
@@ -164,11 +147,9 @@ export function TransicionProcesos() {
 
     configurar();
     reducir.addEventListener("change", configurar);
-    compacto.addEventListener("change", configurar);
     return () => {
       limpiar();
       reducir.removeEventListener("change", configurar);
-      compacto.removeEventListener("change", configurar);
     };
   }, []);
 
@@ -177,7 +158,6 @@ export function TransicionProcesos() {
 
   return (
     <section ref={seccion} className="digi" id="digitalizacion">
-      <div ref={centinela} className="digi__centinela" aria-hidden="true" />
       <div className="digi__escenario">
         {/* ---------- Estado 1: procesos tradicionales ---------- */}
         <div

@@ -199,14 +199,6 @@ a {
     0 6px 14px -4px rgb(74 186 0 / 0.5),
     0 14px 28px -10px rgb(74 186 0 / 0.45);
 }
-.btn--verde:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.5),
-    0 2px 4px rgb(13 21 38 / 0.1),
-    0 10px 20px -5px rgb(74 186 0 / 0.55),
-    0 22px 38px -12px rgb(74 186 0 / 0.5);
-}
 
 .btn--azul {
   background: linear-gradient(180deg, #2b74ff 0%, var(--azul) 55%, var(--azul-hondo) 100%);
@@ -216,14 +208,6 @@ a {
     0 1px 2px rgb(13 21 38 / 0.12),
     0 6px 14px -4px rgb(0 84 253 / 0.45),
     0 14px 28px -10px rgb(0 84 253 / 0.4);
-}
-.btn--azul:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.45),
-    0 2px 4px rgb(13 21 38 / 0.12),
-    0 10px 20px -5px rgb(0 84 253 / 0.5),
-    0 22px 38px -12px rgb(0 84 253 / 0.45);
 }
 
 .btn--linea {
@@ -237,18 +221,6 @@ a {
 .btn--linea::before {
   display: none;
 }
-.btn--linea:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 0 0 2px var(--azul),
-    0 4px 10px rgb(13 21 38 / 0.09),
-    0 18px 32px -14px rgb(13 21 38 / 0.35);
-}
-
-.btn:active {
-  transform: translateY(1px);
-  filter: saturate(1.05) brightness(0.97);
-}
 
 .btn--grande {
   padding: 1.2rem 2.4rem;
@@ -260,10 +232,6 @@ a {
   height: 1.1em;
   transition: transform 0.25s var(--ease);
 }
-.btn:hover .flecha {
-  transform: translateX(3px);
-}
-
 /* Al pasar el mouse (o enfocar con teclado) el botón se llena de --tinta. */
 .btn:focus-visible::after {
   clip-path: inset(0 0 0 0 round 999px);
@@ -277,6 +245,10 @@ a {
   }
   .btn:hover {
     color: #fff;
+    transform: translateY(-2px);
+  }
+  .btn:hover .flecha {
+    transform: translateX(3px);
   }
   /* El brillo y el resplandor de color sobran sobre el fondo oscuro. */
   .btn:hover::before {
@@ -289,6 +261,12 @@ a {
       0 2px 4px rgb(13 21 38 / 0.2),
       0 14px 28px -10px rgb(13 21 38 / 0.5);
   }
+}
+/* Respuesta al dedo (y al clic): se hunde mientras se mantiene presionado.
+   Va después del bloque de hover para ganarle al translateY(-2px). */
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(0.94);
 }
 
 /* ---------- piezas chicas ---------- */
@@ -484,7 +462,6 @@ a {
   padding: 0.3rem 0;
   transition: color 0.2s var(--ease);
 }
-.nav__links a:hover,
 .nav__links a.es-actual {
   color: var(--azul);
 }
@@ -502,8 +479,13 @@ a {
   background: var(--azul);
   transition: right 0.3s var(--ease);
 }
-.nav__links a:hover::after {
-  right: 0;
+@media (hover: hover) and (pointer: fine) {
+  .nav__links a:hover {
+    color: var(--azul);
+  }
+  .nav__links a:hover::after {
+    right: 0;
+  }
 }
 
 .nav__cta {
@@ -1466,8 +1448,9 @@ a {
 
 /* ---------- digitalización (transición con scroll) ---------- */
 
-/* Escritorio: la sección es alta (220vh) y el escenario queda pegado arriba
-   (sticky) mientras el scroll avanza; el componente decide el estado. */
+/* La sección es alta (220vh en escritorio, 170vh en celular) y el escenario
+   queda pegado arriba (sticky) mientras el scroll avanza; el componente
+   decide el estado. */
 .digi {
   position: relative;
   min-height: 220vh;
@@ -1482,17 +1465,6 @@ a {
   height: 100vh;
   height: 100svh;
   margin-inline: auto;
-}
-
-/* Centinela del cambio de estado en móvil: invisible, va del punto de cambio
-   (45 % de la sección) hasta abajo. */
-.digi__centinela {
-  position: absolute;
-  top: 45%;
-  bottom: 0;
-  left: 0;
-  width: 1px;
-  pointer-events: none;
 }
 
 /* Los dos estados comparten la misma celda: no hay salto de altura. */
@@ -1620,17 +1592,8 @@ a {
   object-fit: contain;
 }
 
-/* Móvil (y movimiento reducido): flujo normal, fichas en rejilla arriba del
-   texto, sin sticky. */
+/* Móvil (y movimiento reducido): fichas en rejilla arriba del texto. */
 @media (max-width: 899.98px), (prefers-reduced-motion: reduce) {
-  .digi {
-    min-height: auto;
-  }
-  .digi__escenario {
-    position: static;
-    height: auto;
-    padding-block: 2rem;
-  }
   .digi__estado {
     grid-template-columns: repeat(4, var(--lado-ficha, 4rem));
     justify-content: center;
@@ -1657,9 +1620,15 @@ a {
 }
 
 @media (max-width: 899.98px) {
-  /* 4 columnas siempre caben: en pantallas angostas las fichas se encogen. */
+  /* 4 columnas siempre caben: en pantallas angostas las fichas se encogen.
+     170vh: en pantalla chica 220vh se siente eterno. El escenario sigue en
+     100svh (la altura estable, sin la barra del navegador). */
   .digi {
     --lado-ficha: min(4rem, calc((100vw - 5.7rem) / 4));
+    min-height: 170vh;
+  }
+  .digi__estado {
+    align-content: center;
   }
   .digi__ficha-cuerpo {
     --lado: var(--lado-ficha);
@@ -1677,7 +1646,13 @@ a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .digi {
+    min-height: auto;
+  }
   .digi__escenario {
+    position: static;
+    height: auto;
+    padding-block: 2rem;
     display: flex;
     flex-direction: column;
     gap: clamp(3rem, 8vw, 5rem);
@@ -2243,8 +2218,10 @@ a {
 .faq__p::-webkit-details-marker {
   display: none;
 }
-.faq__p:hover {
-  color: var(--azul);
+@media (hover: hover) and (pointer: fine) {
+  .faq__p:hover {
+    color: var(--azul);
+  }
 }
 
 .faq__signo {
