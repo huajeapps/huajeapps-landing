@@ -18,7 +18,6 @@ export const metadata: Metadata = {
   title: "HuajeApps | Software a la medida para tu negocio",
   description:
     "HuajeApps es un estudio de software en Oaxaca. Hacemos apps móviles, sitios web y tiendas en línea, y sistemas internos a la medida de tu negocio.",
-  icons: { icon: "/marca/isotipo.svg" },
   robots: { index: false, follow: false },
 };
 
